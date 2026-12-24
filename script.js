@@ -877,6 +877,14 @@
             .querySelectorAll('#field_container_component a[href*="packages.altlinux.org"]')
             .forEach((link) => {
                 link.classList.add('abz-package-link');
+                const icon = link.querySelector('img');
+                if (icon) {
+                    const removeBrokenIcon = () => icon.remove();
+                    icon.addEventListener('error', removeBrokenIcon, { once: true });
+                    if (icon.complete && icon.naturalWidth === 0) {
+                        removeBrokenIcon();
+                    }
+                }
                 if (!link.querySelector('.abz-package-link-text')) {
                     const label = createElement(
                         'span',
@@ -896,10 +904,22 @@
             });
     }
 
+    function syncFooterVisibility() {
+        const footer = document.getElementById('footer');
+        if (!footer) {
+            return;
+        }
+        const hasSavedLinks = Boolean(
+            footer.querySelector('#links-saved, #links-shared, #reports-saved')
+        );
+        footer.classList.toggle('abz-footer-empty', !hasSavedLinks);
+    }
+
     function abzChrome() {
         const locale = pageLocale();
         removeSeparatorTextNodes();
         enhancePackageLink();
+        syncFooterVisibility();
 
         document.querySelectorAll('#page-index > ul > li').forEach((item) => {
             Array.from(item.childNodes).forEach((node) => {

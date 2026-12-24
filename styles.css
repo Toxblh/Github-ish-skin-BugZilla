@@ -344,6 +344,7 @@ hr {
 	margin: 0;
 	color: var(--gh-header-muted) !important;
 	font-size: 13px;
+	white-space: nowrap;
 }
 
 #header .links li > img,
@@ -361,6 +362,7 @@ hr {
 	color: var(--gh-header-fg) !important;
 	font-weight: 500;
 	line-height: 20px;
+	white-space: nowrap;
 	transition: background-color 120ms ease, color 120ms ease;
 }
 
@@ -418,6 +420,10 @@ hr {
 	border-radius: 0 !important;
 	background: var(--gh-canvas-subtle) !important;
 	color: var(--gh-fg-muted) !important;
+}
+
+#footer.abz-footer-empty {
+	display: none !important;
 }
 
 #footer .intro,
@@ -2570,6 +2576,15 @@ th.field_label a {
 
 	#bugzilla-body {
 		padding: 18px 16px 28px;
+	}
+
+	#email_prefs,
+	#saved_search_prefs,
+	#shared_search_prefs,
+	#bug_activity {
+		display: block !important;
+		width: 100% !important;
+		overflow-x: auto !important;
 	}
 
 	#page-index > ul {
