@@ -41,6 +41,11 @@ hex value in JavaScript.
   remain monospace. Avatars sit on a restrained left timeline at 32 px.
 - Advanced search: each condition selector and its value field stay on one row
   on desktop, then stack into a single column below 820 px.
+- User preferences use the same bordered table surface for notification
+  matrices, subscription rules and API keys; zebra rows and legacy colored
+  headers are removed.
+- The footer remains visible as a slim secondary band and keeps saved-query
+  links such as "My bugs" available.
 
 ## Interaction States
 
@@ -53,6 +58,8 @@ hex value in JavaScript.
   `title` and `aria-label`.
 - Status icons use inline monochrome SVG, an accessible status label and no
   emoji.
+- Gravatar hashes are generated locally, so avatars do not depend on an
+  external JavaScript library.
 
 ## Responsive Contract
 

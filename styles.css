@@ -408,7 +408,82 @@ hr {
 }
 
 #footer {
+	display: block !important;
+	flex: 0 0 auto;
+	width: 100% !important;
+	margin: 0 !important;
+	padding: 14px var(--gh-header-gutter) !important;
+	border: 0 !important;
+	border-top: 1px solid var(--gh-border-default) !important;
+	border-radius: 0 !important;
+	background: var(--gh-canvas-subtle) !important;
+	color: var(--gh-fg-muted) !important;
+}
+
+#footer .intro,
+#footer .outro,
+#footer #links-actions {
 	display: none !important;
+}
+
+#footer #useful-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 28px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+#footer #useful-links > li {
+	margin: 0;
+	padding: 0;
+}
+
+#footer #links-saved {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 6px 12px;
+}
+
+#footer .label {
+	margin: 0;
+	color: var(--gh-fg-muted) !important;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+#footer .links,
+#footer ul.links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 14px;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: transparent !important;
+	list-style: none;
+}
+
+#footer ul.links li {
+	display: inline-flex;
+	margin: 0;
+	padding: 0;
+}
+
+#footer .links img,
+#footer .separator {
+	display: none !important;
+}
+
+#footer a {
+	color: var(--gh-fg-link) !important;
+	font-size: 13px;
+}
+
+#footer a:hover {
+	text-decoration: underline;
 }
 
 /* Main shell */
@@ -972,11 +1047,186 @@ form {
 	background: var(--gh-button-primary-bg);
 }
 
+/* User preferences, saved searches, subscriptions and API keys */
+
+#email_prefs,
+#saved_search_prefs,
+#shared_search_prefs,
+#bug_activity {
+	width: 100%;
+	max-width: 100%;
+	margin: 14px 0 20px;
+	border: 1px solid var(--gh-border-default) !important;
+	border-collapse: separate !important;
+	border-spacing: 0 !important;
+	border-radius: var(--gh-radius);
+	background: var(--gh-canvas-default) !important;
+	color: var(--gh-fg-default) !important;
+}
+
+form[name="rules"],
+form[name="Add"] {
+	max-width: 100%;
+	margin: 0 0 20px;
+}
+
+form[name="rules"] {
+	overflow-x: auto;
+}
+
+form[name="rules"] table {
+	width: 100%;
+	min-width: 900px;
+	margin: 0;
+	border: 1px solid var(--gh-border-default) !important;
+	border-collapse: separate !important;
+	border-spacing: 0 !important;
+	border-radius: var(--gh-radius);
+	background: var(--gh-canvas-default) !important;
+	color: var(--gh-fg-default) !important;
+}
+
+form[name="Add"] {
+	max-width: 680px;
+	overflow: hidden;
+	border: 1px solid var(--gh-border-default);
+	border-radius: var(--gh-radius);
+	background: var(--gh-canvas-default);
+}
+
+form[name="Add"] table {
+	width: 100%;
+	margin: 0 !important;
+	border: 0 !important;
+	border-collapse: separate !important;
+	border-spacing: 0 !important;
+	background: transparent !important;
+	color: var(--gh-fg-default) !important;
+}
+
+form[name="Add"] caption {
+	padding: 10px 12px;
+	border-bottom: 1px solid var(--gh-border-default);
+	background: var(--gh-canvas-subtle);
+	color: var(--gh-fg-default);
+	font-size: 13px;
+	font-weight: 600;
+	text-align: left;
+}
+
+#email_prefs th,
+#email_prefs td,
+#saved_search_prefs th,
+#saved_search_prefs td,
+#shared_search_prefs th,
+#shared_search_prefs td,
+#bug_activity th,
+#bug_activity td,
+form[name="rules"] th,
+form[name="rules"] td,
+form[name="Add"] th,
+form[name="Add"] td {
+	padding: 8px 10px !important;
+	border: 0 !important;
+	border-bottom: 1px solid var(--gh-border-muted) !important;
+	background: transparent !important;
+	color: var(--gh-fg-default) !important;
+	font-size: 13px;
+	vertical-align: middle;
+}
+
+#email_prefs th,
+#saved_search_prefs th,
+#shared_search_prefs th,
+#bug_activity th,
+form[name="rules"] th,
+form[name="Add"] th {
+	background: var(--gh-canvas-subtle) !important;
+	color: var(--gh-fg-default) !important;
+	font-weight: 600;
+}
+
+#email_prefs th,
+#saved_search_prefs th,
+#shared_search_prefs th,
+form[name="rules"] th {
+	text-align: left;
+}
+
+#email_prefs th.role_header,
+#email_prefs thead th {
+	text-align: center;
+}
+
+#email_prefs td {
+	text-align: left;
+}
+
+#email_prefs td.center {
+	text-align: center;
+}
+
+#email_prefs tr.column_header,
+#saved_search_prefs tr.column_header,
+#shared_search_prefs tr.column_header {
+	background: var(--gh-canvas-subtle) !important;
+}
+
+#email_prefs tr.bz_row_odd,
+#email_prefs tr.bz_row_even,
+#email_prefs tr.bz_row_odd td,
+#email_prefs tr.bz_row_even td {
+	background: transparent !important;
+	color: var(--gh-fg-default) !important;
+}
+
+#email_prefs tr:not(.column_header):hover td,
+#saved_search_prefs tr:not(.column_header):hover td,
+#shared_search_prefs tr:not(.column_header):hover td,
+form[name="rules"] tr:not(:first-child):hover td {
+	background: var(--gh-canvas-subtle) !important;
+}
+
+#email_prefs > tbody > tr:last-child > td,
+#email_prefs > tbody > tr:last-child > th,
+#saved_search_prefs > tbody > tr:last-child > td,
+#shared_search_prefs > tbody > tr:last-child > td,
+form[name="rules"] > tbody > tr:last-child > td,
+form[name="Add"] > tbody > tr:last-child > td {
+	border-bottom: 0 !important;
+}
+
+form[name="Add"] th {
+	width: 150px;
+	background: transparent !important;
+	text-align: right !important;
+}
+
+form[name="Add"] th a {
+	color: var(--gh-fg-default) !important;
+	font-weight: 600;
+}
+
+form[name="Add"] td select,
+form[name="Add"] td input:not([type="checkbox"]):not([type="hidden"]) {
+	width: 100%;
+}
+
+.column_header {
+	background: var(--gh-canvas-subtle) !important;
+	color: var(--gh-fg-default) !important;
+}
+
 /* Legacy reports, admin tables and YUI widgets */
 
-.t1,
-.bz_row_even {
+.t1 {
 	background: var(--gh-canvas-default) !important;
+	color: var(--gh-fg-default) !important;
+}
+
+.bz_row_odd,
+.bz_row_even {
+	background: transparent !important;
 	color: var(--gh-fg-default) !important;
 }
 
@@ -1532,18 +1782,81 @@ pre samp {
 #add_comment > table,
 #add_comment > table > tbody,
 #add_comment > table > tbody > tr,
-#add_comment > table > tbody > tr > td,
-#add_comment table {
+#add_comment > table > tbody > tr > td {
 	display: block;
 	width: 100%;
 }
 
-#add_comment table {
+#add_comment > table {
 	margin: 0;
 }
 
-#add_comment td {
+#add_comment > table > tbody > tr > td {
 	padding: 0;
+}
+
+.bz_status_commit_row {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 12px;
+	flex-wrap: wrap;
+	margin-top: 12px;
+	padding-top: 12px;
+	border-top: 1px solid var(--gh-border-muted);
+}
+
+#bug_status_bottom {
+	display: table !important;
+	flex: 0 0 auto;
+	width: auto !important;
+	margin: 0 !important;
+	border: 0 !important;
+	background: transparent !important;
+}
+
+#bug_status_bottom > tbody {
+	display: table-row-group !important;
+}
+
+#bug_status_bottom > tbody > tr {
+	display: table-row !important;
+}
+
+#bug_status_bottom th,
+#bug_status_bottom td {
+	display: table-cell !important;
+	width: auto !important;
+	padding: 0 !important;
+	border: 0 !important;
+	white-space: nowrap;
+	vertical-align: middle;
+}
+
+#bug_status_bottom th {
+	padding-right: 8px !important;
+	background: transparent !important;
+}
+
+#bug_status_bottom td {
+	display: flex !important;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+#bug_status_bottom select {
+	width: auto !important;
+	min-width: 120px;
+}
+
+#bug_status_bottom #dup_id_discoverable_action {
+	white-space: nowrap;
+}
+
+.bz_status_commit_row .knob-buttons {
+	flex: 0 0 auto;
+	margin: 0;
 }
 
 .bz_section_additional_comments {
@@ -1740,9 +2053,40 @@ table.bz_buglist.gh-issues-listing td {
 	vertical-align: top;
 }
 
-#altlinks img,
-#field_container_component img {
+#altlinks img {
 	display: none !important;
+}
+
+#field_container_component a[href*="packages.altlinux.org"] {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 28px;
+	margin-left: 6px;
+	padding: 3px 9px;
+	border: 1px solid var(--gh-border-default);
+	border-radius: var(--gh-radius);
+	background: var(--gh-control-bg);
+	color: var(--gh-fg-default) !important;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 20px;
+	text-decoration: none;
+	vertical-align: middle;
+}
+
+#field_container_component a[href*="packages.altlinux.org"]:hover {
+	border-color: var(--gh-border-strong);
+	background: var(--gh-control-bg-hover);
+	text-decoration: none;
+}
+
+#field_container_component a[href*="packages.altlinux.org"] img {
+	display: block !important;
+	flex: 0 0 16px;
+	width: 16px !important;
+	height: 16px !important;
+	margin: 0 !important;
 }
 
 .gh-issue-cell {
@@ -2557,6 +2901,7 @@ th.field_label a {
 
 @media print {
 	#header,
+	#footer,
 	.bz_short_desc_container,
 	#add_comment,
 	.related_actions {

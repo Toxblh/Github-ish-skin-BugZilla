@@ -121,6 +121,17 @@
         'bz_opendate_column'
     ];
 
+    const MD5_SHIFTS = [
+        7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22,
+        5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20,
+        4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23,
+        6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21
+    ];
+    const MD5_CONSTANTS = new Uint32Array(64);
+    for (let i = 0; i < 64; i += 1) {
+        MD5_CONSTANTS[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) >>> 0;
+    }
+
     function pageLocale() {
         const language = (document.documentElement.lang || 'ru').toLowerCase();
         return language.startsWith('en') ? 'en' : 'ru';
@@ -144,11 +155,87 @@
     }
 
     function md5Hex(value) {
-        const cryptoLibrary = globalThis.CryptoJS;
-        if (!cryptoLibrary || typeof cryptoLibrary.MD5 !== 'function') {
-            return null;
+        const input = String(value).trim().toLowerCase();
+        let bytes;
+        if (typeof TextEncoder !== 'undefined') {
+            bytes = new TextEncoder().encode(input);
+        } else {
+            const encoded = unescape(encodeURIComponent(input));
+            bytes = Uint8Array.from(encoded, (character) => character.charCodeAt(0));
         }
-        return cryptoLibrary.MD5(String(value).trim().toLowerCase()).toString();
+
+        const bitLength = bytes.length * 8;
+        const paddedLength = ((bytes.length + 9 + 63) >> 6) << 6;
+        const buffer = new Uint8Array(paddedLength);
+        buffer.set(bytes);
+        buffer[bytes.length] = 0x80;
+
+        const view = new DataView(buffer.buffer);
+        view.setUint32(paddedLength - 8, bitLength >>> 0, true);
+        view.setUint32(
+            paddedLength - 4,
+            Math.floor(bitLength / 4294967296),
+            true
+        );
+
+        let stateA = 0x67452301;
+        let stateB = 0xefcdab89;
+        let stateC = 0x98badcfe;
+        let stateD = 0x10325476;
+        const words = new Uint32Array(16);
+
+        for (let offset = 0; offset < paddedLength; offset += 64) {
+            for (let index = 0; index < 16; index += 1) {
+                words[index] = view.getUint32(offset + index * 4, true);
+            }
+
+            let a = stateA;
+            let b = stateB;
+            let c = stateC;
+            let d = stateD;
+
+            for (let index = 0; index < 64; index += 1) {
+                let mix;
+                let wordIndex;
+
+                if (index < 16) {
+                    mix = (b & c) | (~b & d);
+                    wordIndex = index;
+                } else if (index < 32) {
+                    mix = (d & b) | (~d & c);
+                    wordIndex = (5 * index + 1) % 16;
+                } else if (index < 48) {
+                    mix = b ^ c ^ d;
+                    wordIndex = (3 * index + 5) % 16;
+                } else {
+                    mix = c ^ (b | ~d);
+                    wordIndex = (7 * index) % 16;
+                }
+
+                const sum = (a + mix + MD5_CONSTANTS[index] + words[wordIndex]) >>> 0;
+                const shift = MD5_SHIFTS[index];
+                const rotated = ((sum << shift) | (sum >>> (32 - shift))) >>> 0;
+                const nextB = (b + rotated) >>> 0;
+
+                a = d;
+                d = c;
+                c = b;
+                b = nextB;
+            }
+
+            stateA = (stateA + a) >>> 0;
+            stateB = (stateB + b) >>> 0;
+            stateC = (stateC + c) >>> 0;
+            stateD = (stateD + d) >>> 0;
+        }
+
+        const digest = new Uint8Array(16);
+        const digestView = new DataView(digest.buffer);
+        digestView.setUint32(0, stateA, true);
+        digestView.setUint32(4, stateB, true);
+        digestView.setUint32(8, stateC, true);
+        digestView.setUint32(12, stateD, true);
+        return Array.from(digest, (byte) => byte.toString(16).padStart(2, '0')).join('');
     }
 
     function getTimeZoneOffset(zone) {
@@ -784,9 +871,35 @@
         });
     }
 
+    function enhancePackageLink() {
+        const locale = pageLocale();
+        document
+            .querySelectorAll('#field_container_component a[href*="packages.altlinux.org"]')
+            .forEach((link) => {
+                link.classList.add('abz-package-link');
+                if (!link.querySelector('.abz-package-link-text')) {
+                    const label = createElement(
+                        'span',
+                        'abz-package-link-text',
+                        locale === 'ru' ? 'Пакет' : 'Package'
+                    );
+                    link.appendChild(label);
+                }
+                if (!link.getAttribute('aria-label')) {
+                    link.setAttribute(
+                        'aria-label',
+                        locale === 'ru'
+                            ? 'Открыть информацию о пакете на packages.altlinux.org'
+                            : 'Open package information on packages.altlinux.org'
+                    );
+                }
+            });
+    }
+
     function abzChrome() {
         const locale = pageLocale();
         removeSeparatorTextNodes();
+        enhancePackageLink();
 
         document.querySelectorAll('#page-index > ul > li').forEach((item) => {
             Array.from(item.childNodes).forEach((node) => {

@@ -5,7 +5,6 @@
 // @description:ru Современная светлая и тёмная тема ALT Bugzilla в стиле GitHub.
 // @grant          GM_getResourceText
 // @connect        raw.githubusercontent.com
-// @require        https://cdnjs.cloudflare.com/ajax/libs/crypto-js/3.1.2/rollups/md5.js
 // @require        https://raw.githubusercontent.com/CatSema/Github-ish-skin-BugZilla/refs/heads/master/script.js
 // @resource css   https://raw.githubusercontent.com/CatSema/Github-ish-skin-BugZilla/refs/heads/master/styles.css
 // @match          https://bugzilla.altlinux.org/*
@@ -13,7 +12,7 @@
 // @match          https://bugzilla.altlinux.ru/*
 // @run-at         document-start
 // @namespace      altbugzilla
-// @version        2.0.0
+// @version        2.0.1
 // @icon           https://bugzilla.altlinux.org/images/favicon.svg
 // @author         Toxblh
 // @homepageURL    https://github.com/CatSema/Github-ish-skin-BugZilla
